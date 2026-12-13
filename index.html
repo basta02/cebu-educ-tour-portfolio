@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cebu Educational Tour | Portfolio</title>
+  <meta name="description" content="A 3-day educational tour from Davao to Cebu: company visits, fun, Sto. Niño Church, and reflections.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500;1,9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="is-locked">
+
+<!-- =====================================================
+     1) INTRO: Philippines map + airplane (Davao -> Cebu)
+     Nothing to edit here except the text if you want.
+     ===================================================== -->
+<section id="intro" class="intro" aria-label="Intro animation">
+  <button class="intro__skip" id="introSkip" type="button">Skip intro &rsaquo;</button>
+
+  <div class="intro__copy">
+    <p class="eyebrow">Educational Tour 2026</p>
+    <h1>Davao <span>&rarr;</span> Cebu</h1>
+    <p id="introStatus" class="intro__status">Preparing for take-off&hellip;</p>
+    <button id="introEnter" class="btn btn--gold intro__enter" type="button" hidden>Start Journey</button>
+  </div>
+
+  <svg id="introMap" class="intro__map" viewBox="0 0 560 790" role="img"
+       aria-label="Map of the Philippines with a flight path from Davao to Cebu">
+    <defs>
+      <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#63d9a0"/>
+        <stop offset="1" stop-color="#1fae7a"/>
+      </linearGradient>
+    </defs>
+    <g id="islands"></g>
+    <g id="labels"></g>
+    <path id="routePath" class="route"/>
+    <path id="trailPath" class="trail"/>
+    <g id="pins"></g>
+    <g id="plane">
+      <path d="M0,-12 C1.5,-12 2,-10 2,-8 L2,-3 L12,3 L12,5.5 L2,2.5 L2,8 L5,10.5 L5,12 L0,10.8 L-5,12 L-5,10.5 L-2,8 L-2,2.5 L-12,5.5 L-12,3 L-2,-3 L-2,-8 C-2,-10 -1.5,-12 0,-12 Z" fill="#fff"/>
+    </g>
+  </svg>
+</section>
+
+
+<!-- =====================================================
+     2) SITE
+     ===================================================== -->
+<div id="progress" class="progress" aria-hidden="true"></div>
+<div id="progressPlane" class="progress-plane" aria-hidden="true">
+  <svg viewBox="-14 -14 28 28"><path d="M0,-12 C1.5,-12 2,-10 2,-8 L2,-3 L12,3 L12,5.5 L2,2.5 L2,8 L5,10.5 L5,12 L0,10.8 L-5,12 L-5,10.5 L-2,8 L-2,2.5 L-12,5.5 L-12,3 L-2,-3 L-2,-8 C-2,-10 -1.5,-12 0,-12 Z" fill="currentColor"/></svg>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <div class="container nav">
+    <a href="#top" class="brand">Cebu <span>Educ Tour</span></a>
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav__links" id="navLinks">
+      <a href="#journey">Journey</a>
+      <a href="#day1">Day 1</a>
+      <a href="#day2">Day 2</a>
+      <a href="#day3">Day 3</a>
+      <a href="#gallery">Gallery</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO (text only) ================= -->
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero__head">
+        <p class="eyebrow eyebrow--dark">Educational Tour Portfolio</p>
+        <h2 class="hero__title">Three days in Cebu, <em>seen through my eyes.</em></h2>
+      </div>
+
+      <div class="hero__grid">
+      <div class="hero__text">
+        <p class="hero__lead">
+          Company visits, a day of fun, Sto. Niño Church, and a lot of lessons. Here is my POV of the trip.
+        </p>
+        <!-- Rotating word: edit the words in data-words (comma separated) -->
+        <p class="hero__rotor">A trip full of <span class="rotor" data-rotor data-words="learning,laughter,adventure,friendship,faith,memories">learning</span></p>
+        <div class="hero__foot">
+          <div class="hero__cta">
+            <a href="#journey" class="btn btn--dark">Start exploring</a>
+            <a href="#gallery" class="btn btn--ghost">View POV gallery</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boarding pass: edit the name / class / date below -->
+      <aside class="hero__pass" aria-label="Boarding pass for the trip">
+        <div class="pass">
+          <div class="pass__main">
+            <p class="pass__top"><span>Boarding pass</span><span>Educ Tour 2026</span></p>
+            <div class="pass__route">
+              <div><strong>DVO</strong><span>Davao</span></div>
+              <span class="pass__line" aria-hidden="true"><svg viewBox="-14 -14 28 28"><path d="M0,-12 C1.5,-12 2,-10 2,-8 L2,-3 L12,3 L12,5.5 L2,2.5 L2,8 L5,10.5 L5,12 L0,10.8 L-5,12 L-5,10.5 L-2,8 L-2,2.5 L-12,5.5 L-12,3 L-2,-3 L-2,-8 C-2,-10 -1.5,-12 0,-12 Z" transform="rotate(90)"/></svg></span>
+              <div class="pass__to"><strong>CEB</strong><span>Cebu</span></div>
+            </div>
+            <dl class="pass__info">
+              <div><dt>Passenger</dt><dd>Xyla Ampong</dd></div>
+              <div><dt>Class</dt><dd>BSIT - 3D</dd></div>
+              <div class="pass__date"><dt>Date</dt><dd>Nov 25 &ndash; 27, 2026</dd></div>
+            </dl>
+            <span class="pass__bar" aria-hidden="true"></span>
+          </div>
+          <div class="pass__stub">
+            <ul class="facts">
+              <!-- Numbers count up by themselves. "days" and "stops" are counted from the page, so they update when you add or remove a stop. -->
+              <li><strong data-count="days">3</strong><span>Days</span></li>
+              <li><strong data-count="stops">8</strong><span>Stops</span></li>
+              <li><strong data-count="1">1</strong><span>Unforgettable trip</span></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY OVERVIEW ================= -->
+  <section id="journey" class="section">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="eyebrow eyebrow--dark">The journey</p>
+        <h2>Where we went</h2>
+      </header>
+
+      <div class="journey">
+        <a href="#day1" class="jcard reveal">
+          <span class="jcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/></svg></span>
+          <span class="jcard__day">Day 01</span>
+          <h3>Company visits</h3>
+          <ul><li>Mariosoft</li><li>Cubeworks</li></ul>
+        </a>
+        <a href="#day2" class="jcard reveal">
+          <span class="jcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.3 14.2c.9 1.5 2.2 2.3 3.7 2.3s2.8-.8 3.7-2.3"/><path d="M9 9.6h.01M15 9.6h.01" stroke-width="2.6"/></svg></span>
+          <span class="jcard__day">Day 02</span>
+          <h3>Tech &amp; fun</h3>
+          <ul><li>Rivan IT</li><li>Mata Technologies</li><li>Anjoworld</li></ul>
+        </a>
+        <a href="#day3" class="jcard reveal">
+          <span class="jcard__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5v4M10 4.5h4"/><path d="M12 6.5l5.5 4V20h-11v-9.5z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/><path d="M3 20h18"/></svg></span>
+          <span class="jcard__day">Day 03</span>
+          <h3>Final visits</h3>
+          <ul><li>Sansan</li><li>PAGASA Cebu</li><li>Sto. Niño Church</li></ul>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       DAY 1
+       HOW TO ADD / CHANGE A STOP:
+       - Copy one whole <article class="stop reveal"> ... </article> block
+       - Change the img src, title and reflection
+       - Each stop has 2 photos: the wide one (-1) and the tall one (-2). Add class "stop--right" to put the photos on the right
+       - Photos go in the images/day1 folder
+       ===================================================== -->
+  <section id="day1" class="day day--1">
+    <div class="container">
+      <header class="day__head reveal">
+        <span class="day__num">01</span>
+        <div>
+          <p class="eyebrow eyebrow--dark">Day 1 &middot; [Date]</p>
+          <h2>Company visits</h2>
+        </div>
+      </header>
+
+      <div class="stops">
+
+        <article class="stop reveal">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day1/mariosoft-1.jpg" alt="Visit at Mariosoft, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day1/mariosoft-2.jpg" alt="Visit at Mariosoft, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 01</p>
+            <span class="tag">Company visit</span>
+            <h3>Mariosoft</h3>
+            <p class="reflection">Seeing how a real software team works made our lessons feel much more real.</p>
+          </div>
+        </article>
+
+        <article class="stop reveal stop--right">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day1/cubeworks-1.jpg" alt="Visit at Cubeworks, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day1/cubeworks-2.jpg" alt="Visit at Cubeworks, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 02</p>
+            <span class="tag">Company visit</span>
+            <h3>Cubeworks</h3>
+            <p class="reflection">I learned how teamwork and creativity come together to build something people actually use.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= DAY 2 ================= -->
+  <section id="day2" class="day day--2">
+    <div class="container">
+      <header class="day__head reveal">
+        <span class="day__num">02</span>
+        <div>
+          <p class="eyebrow eyebrow--dark">Day 2 &middot; [Date]</p>
+          <h2>Tech &amp; fun</h2>
+        </div>
+      </header>
+
+      <div class="stops">
+
+        <article class="stop reveal">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day2/rivanit-1.jpg" alt="Visit at Rivan IT, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day2/rivanit-2.jpg" alt="Visit at Rivan IT, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 03</p>
+            <span class="tag">Company visit</span>
+            <h3>Rivan IT</h3>
+            <p class="reflection">It showed me how many career paths exist in IT beyond what we study in class.</p>
+          </div>
+        </article>
+
+        <article class="stop reveal stop--right">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day2/mata-technologies-1.jpg" alt="Visit at Mata Technologies, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day2/mata-technologies-2.jpg" alt="Visit at Mata Technologies, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 04</p>
+            <span class="tag">Company visit</span>
+            <h3>Mata Technologies</h3>
+            <p class="reflection">Watching the team in action inspired me to keep improving my skills.</p>
+          </div>
+        </article>
+
+        <article class="stop reveal">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day2/anjoworld-1.jpg" alt="Fun day at Anjoworld, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day2/anjoworld-2.jpg" alt="Fun day at Anjoworld, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 05</p>
+            <span class="tag tag--fun">Fun time</span>
+            <h3>Anjoworld</h3>
+            <p class="reflection">A well-deserved break. Laughing with my classmates made this one of my best memories of the trip.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= DAY 3 ================= -->
+  <section id="day3" class="day day--3">
+    <div class="container">
+      <header class="day__head reveal">
+        <span class="day__num">03</span>
+        <div>
+          <p class="eyebrow eyebrow--dark">Day 3 &middot; [Date]</p>
+          <h2>Final visits &amp; Sto. Niño</h2>
+        </div>
+      </header>
+
+      <div class="stops">
+
+        <article class="stop reveal stop--right">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day3/sansan-1.jpg" alt="Visit at Sansan, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day3/sansan-2.jpg" alt="Visit at Sansan, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 06</p>
+            <span class="tag">Company visit</span>
+            <h3>Sansan</h3>
+            <p class="reflection">Another stop that widened my view of what working life can look like.</p>
+          </div>
+        </article>
+
+        <article class="stop reveal">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day3/pagasa-cebu-1.jpg" alt="Visit at PAGASA Cebu, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day3/pagasa-cebu-2.jpg" alt="Visit at PAGASA Cebu, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 07</p>
+            <span class="tag">Agency visit</span>
+            <h3>PAGASA Cebu</h3>
+            <p class="reflection">Learning how weather is tracked and forecast made me appreciate the work that keeps people safe.</p>
+          </div>
+        </article>
+
+        <!-- STO. NINO CHURCH: exactly two featured photos (photos on the right) -->
+        <article class="stop reveal stop--right">
+          <div class="duo">
+            <figure class="media duo__main" data-lightbox>
+              <img src="images/day3/sto-nino-1.jpg" alt="Visit to Basilica Minore del Santo Niño, photo 1" loading="lazy">
+            </figure>
+            <figure class="media duo__sub" data-lightbox>
+              <img src="images/day3/sto-nino-2.jpg" alt="Visit to Basilica Minore del Santo Niño, photo 2" loading="lazy">
+            </figure>
+          </div>
+          <div class="stop__body">
+            <p class="stop__no">Stop 08</p>
+            <span class="tag tag--faith">Heritage visit</span>
+            <h3>Sto. Niño Church</h3>
+            <p class="reflection">Visiting Sto. Niño Church gave us a quiet moment to appreciate Cebu's history, faith, and heritage.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       POV GALLERY
+       To add a photo: copy one <figure class="media shot"> block.
+       data-cat can be: day1, day2, day3, or extra
+       Add class "shot--tall" if the photo is vertical (only affects the empty placeholder).
+       ===================================================== -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <header class="section__head reveal">
+        <p class="eyebrow eyebrow--dark">POV moments</p>
+        <h2>Little moments along the way</h2>
+        <p class="gallery__intro">A personal collection of the places, people, and memories beyond the company visits.</p>
+      </header>
+
+      <div class="filters reveal" role="tablist" aria-label="Filter photos">
+        <button class="filter active" data-filter="all" type="button">All</button>
+        <button class="filter" data-filter="day1" type="button">Day 1</button>
+        <button class="filter" data-filter="day2" type="button">Day 2</button>
+        <button class="filter" data-filter="day3" type="button">Day 3</button>
+        <button class="filter" data-filter="extra" type="button">Extra moments</button>
+      </div>
+
+      <div class="gallery">
+
+        <!-- DAY 1 -->
+        <figure class="media shot" data-cat="day1" data-lightbox>
+          <img src="images/gallery/day1-01.jpg" alt="Day 1 POV 1" loading="lazy">
+          <figcaption>Day 1</figcaption>
+        </figure>
+        <figure class="media shot shot--tall" data-cat="day1" data-lightbox>
+          <img src="images/gallery/day1-02.jpg" alt="Day 1 POV 2" loading="lazy">
+          <figcaption>Day 1</figcaption>
+        </figure>
+        <figure class="media shot" data-cat="day1" data-lightbox>
+          <img src="images/gallery/day1-03.jpg" alt="Day 1 POV 3" loading="lazy">
+          <figcaption>Day 1</figcaption>
+        </figure>
+
+        <!-- DAY 2 -->
+        <figure class="media shot shot--tall" data-cat="day2" data-lightbox>
+          <img src="images/gallery/day2-01.jpg" alt="Day 2 POV 1" loading="lazy">
+          <figcaption>Day 2</figcaption>
+        </figure>
+        <figure class="media shot" data-cat="day2" data-lightbox>
+          <img src="images/gallery/day2-02.jpg" alt="Day 2 POV 2" loading="lazy">
+          <figcaption>Day 2</figcaption>
+        </figure>
+        <figure class="media shot" data-cat="day2" data-lightbox>
+          <img src="images/gallery/day2-03.jpg" alt="Day 2 POV 3" loading="lazy">
+          <figcaption>Day 2</figcaption>
+        </figure>
+
+        <!-- DAY 3 -->
+        <figure class="media shot" data-cat="day3" data-lightbox>
+          <img src="images/gallery/day3-01.jpg" alt="Day 3 POV 1" loading="lazy">
+          <figcaption>Day 3</figcaption>
+        </figure>
+        <figure class="media shot shot--tall" data-cat="day3" data-lightbox>
+          <img src="images/gallery/day3-02.jpg" alt="Day 3 POV 2" loading="lazy">
+          <figcaption>Day 3</figcaption>
+        </figure>
+        <figure class="media shot" data-cat="day3" data-lightbox>
+          <img src="images/gallery/day3-03.jpg" alt="Day 3 POV 3" loading="lazy">
+          <figcaption>Day 3</figcaption>
+        </figure>
+
+        <!-- DAY 3 (more) -->
+        <figure class="media shot shot--tall" data-cat="day3" data-lightbox>
+          <img src="images/gallery/day3-04.jpg" alt="Day 3 POV 4" loading="lazy">
+          <figcaption>Day 3</figcaption>
+        </figure>
+       
+
+        <!-- EXTRA MOMENTS: photos not tied to a company visit; duplicate this block to add more -->
+        <figure class="media shot" data-cat="extra" data-lightbox>
+          <img src="images/gallery/extra-01.jpg" alt="Extra Cebu tour memory 1" loading="lazy">
+          <figcaption>Extra moments</figcaption>
+        </figure>
+        <figure class="media shot shot--tall" data-cat="extra" data-lightbox>
+          <img src="images/gallery/extra-02.jpg" alt="Extra Cebu tour memory 2" loading="lazy">
+          <figcaption>Extra moments</figcaption>
+        </figure>
+         <figure class="media shot shot--tall" data-cat="extra" data-lightbox>
+          <img src="images/gallery/extra-03.jpg" alt="Extra Cebu tour memory 2" loading="lazy">
+          <figcaption>Extra moments</figcaption>
+        </figure>
+        <figure class="media shot shot--tall" data-cat="extra" data-lightbox>
+          <img src="images/gallery/extra-04.jpg" alt="Extra Cebu tour memory 2" loading="lazy">
+          <figcaption>Extra moments</figcaption>
+        </figure>
+         <figure class="media shot shot--tall" data-cat="extra" data-lightbox>
+          <img src="images/gallery/extra-05.jpg" alt="Extra Cebu tour memory 2" loading="lazy">
+          <figcaption>Extra moments</figcaption>
+        </figure>
+       <figure class="media shot shot--tall" data-cat="extra" data-lightbox>
+          <img src="images/gallery/extra-06.jpg" alt="Extra Cebu tour memory 2" loading="lazy">
+          <figcaption>Extra moments</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= FINAL REFLECTION ================= -->
+  <section class="closing">
+    <div class="container closing__inner reveal">
+      <p class="eyebrow">Final reflection</p>
+      <blockquote>
+        Three days in Cebu taught me more than a classroom could: about the industry, about my classmates, and about myself.
+      </blockquote>
+      <p class="closing__by">&mdash; Xyla</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p>&copy; <span id="year">2026</span> Xyla Ampong &middot; Cebu Educational Tour Portfolio</p>
+    <button id="replay" class="btn btn--ghost-light" type="button"><svg class="btn__plane" viewBox="-14 -14 28 28" aria-hidden="true"><path d="M0,-12 C1.5,-12 2,-10 2,-8 L2,-3 L12,3 L12,5.5 L2,2.5 L2,8 L5,10.5 L5,12 L0,10.8 L-5,12 L-5,10.5 L-2,8 L-2,2.5 L-12,5.5 L-12,3 L-2,-3 L-2,-8 C-2,-10 -1.5,-12 0,-12 Z" fill="currentColor" transform="rotate(90)"/></svg>Replay flight</button>
+  </div>
+</footer>
+
+
+<button id="toTop" class="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="-14 -14 28 28"><path d="M0,-12 C1.5,-12 2,-10 2,-8 L2,-3 L12,3 L12,5.5 L2,2.5 L2,8 L5,10.5 L5,12 L0,10.8 L-5,12 L-5,10.5 L-2,8 L-2,2.5 L-12,5.5 L-12,3 L-2,-3 L-2,-8 C-2,-10 -1.5,-12 0,-12 Z" fill="currentColor"/></svg>
+</button>
+
+<!-- LIGHTBOX (click any photo to open) -->
+<div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
+  <button class="lb__close" id="lbClose" aria-label="Close">&times;</button>
+  <button class="lb__nav lb__prev" id="lbPrev" aria-label="Previous photo">&#8249;</button>
+  <figure class="lb__figure">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb__nav lb__next" id="lbNext" aria-label="Next photo">&#8250;</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
