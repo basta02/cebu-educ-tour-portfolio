@@ -321,6 +321,29 @@
     });
   }));
 
+
+  /* CERTIFICATE VIEWER */
+  const certificateViewer = $('#certificateViewer');
+  const openCertificate = $('#openCertificate');
+  const closeCertificate = $('#closeCertificate');
+  const hideCertificate = () => {
+    certificateViewer.hidden = true;
+    document.body.classList.remove('is-locked');
+    openCertificate.focus();
+  };
+  openCertificate.addEventListener('click', () => {
+    certificateViewer.hidden = false;
+    document.body.classList.add('is-locked');
+    closeCertificate.focus();
+  });
+  closeCertificate.addEventListener('click', hideCertificate);
+  certificateViewer.addEventListener('click', e => {
+    if (e.target === certificateViewer) hideCertificate();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !certificateViewer.hidden) hideCertificate();
+  });
+
   /* =========================================================
      7) LIGHTBOX (click, arrow keys, or swipe)
      ========================================================= */

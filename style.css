@@ -800,3 +800,31 @@ body {
 
 /* fixes the hard-edged rectangles in the page background (old background-size was being applied to the new gradients) */
 body { background-size: auto; background-repeat: no-repeat; }
+
+
+/* CERTIFICATE BUTTON + PRIVATE VIEWER */
+.certificate-link {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: .62rem 1.05rem; border: 0; border-radius: 999px;
+  background: var(--gold); color: #24313a; font: 700 .88rem var(--font-body);
+  box-shadow: 0 5px 14px rgba(167, 121, 32, .22); cursor: pointer;
+  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.certificate-link:hover { transform: translateY(-2px); background: #ffd166; box-shadow: 0 8px 18px rgba(167, 121, 32, .28); }
+.certificate-viewer {
+  position: fixed; inset: 0; z-index: 250; display: grid; place-items: center;
+  padding: clamp(1rem, 4vw, 2.5rem); background: rgba(8, 20, 29, .88);
+  backdrop-filter: blur(7px); animation: fade .22s ease;
+}
+.certificate-panel {
+  position: relative; width: min(960px, 100%); max-height: 92vh; overflow: auto;
+  padding: clamp(1.1rem, 3vw, 2rem); border-radius: 20px; background: var(--bg);
+  box-shadow: 0 24px 70px rgba(0,0,0,.35); text-align: center;
+}
+.certificate-panel h2 { margin: .35rem 2rem 1.2rem; font-family: var(--font-head); color: var(--ink); font-size: clamp(1.5rem, 3vw, 2.2rem); }
+.certificate-panel img { display: block; width: 100%; max-height: 68vh; object-fit: contain; border-radius: 10px; background: #fff; }
+.certificate-close { position: absolute; top: .65rem; right: .9rem; width: 42px; height: 42px; border-radius: 50%;
+  background: var(--navy); color: white; font-size: 1.8rem; line-height: 1; cursor: pointer; }
+@media (max-width: 760px) {
+  .nav__links .certificate-link { margin: .8rem 5% 1rem; align-self: flex-start; }
+}

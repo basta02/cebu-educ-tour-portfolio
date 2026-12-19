@@ -68,6 +68,7 @@
       <a href="#day2">Day 2</a>
       <a href="#day3">Day 3</a>
       <a href="#gallery">Gallery</a>
+      <button class="certificate-link" id="openCertificate" type="button" aria-haspopup="dialog">Certificate</button>
     </nav>
   </div>
 </header>
@@ -175,7 +176,7 @@
       <header class="day__head reveal">
         <span class="day__num">01</span>
         <div>
-          <p class="eyebrow eyebrow--dark">Day 1 &middot; [11/25/2026]</p>
+          <p class="eyebrow eyebrow--dark">Day 1 &middot; [Date]</p>
           <h2>Company visits</h2>
         </div>
       </header>
@@ -227,7 +228,7 @@
       <header class="day__head reveal">
         <span class="day__num">02</span>
         <div>
-          <p class="eyebrow eyebrow--dark">Day 2 &middot; [11/26/2026]</p>
+          <p class="eyebrow eyebrow--dark">Day 2 &middot; [Date]</p>
           <h2>Tech &amp; fun</h2>
         </div>
       </header>
@@ -296,7 +297,7 @@
       <header class="day__head reveal">
         <span class="day__num">03</span>
         <div>
-          <p class="eyebrow eyebrow--dark">Day 3 &middot; [11/27/2026]</p>
+          <p class="eyebrow eyebrow--dark">Day 3 &middot; [Date]</p>
           <h2>Final visits &amp; Sto. Niño</h2>
         </div>
       </header>
@@ -397,10 +398,6 @@
           <img src="images/gallery/day1-03.jpg" alt="Day 1 POV 3" loading="lazy">
           <figcaption>Day 1</figcaption>
         </figure>
- <figure class="media shot" data-cat="day1" data-lightbox>
-          <img src="images/gallery/day1-04.jpg" alt="Day 1 POV 4" loading="lazy">
-          <figcaption>Day 1</figcaption>
-        </figure>
 
         <!-- DAY 2 -->
         <figure class="media shot shot--tall" data-cat="day2" data-lightbox>
@@ -491,6 +488,17 @@
 <button id="toTop" class="to-top" type="button" aria-label="Back to top">
   <svg viewBox="-14 -14 28 28"><path d="M0,-12 C1.5,-12 2,-10 2,-8 L2,-3 L12,3 L12,5.5 L2,2.5 L2,8 L5,10.5 L5,12 L0,10.8 L-5,12 L-5,10.5 L-2,8 L-2,2.5 L-12,5.5 L-12,3 L-2,-3 L-2,-8 C-2,-10 -1.5,-12 0,-12 Z" fill="currentColor"/></svg>
 </button>
+
+
+<!-- CERTIFICATE VIEWER: opens only when the Certificate button is clicked -->
+<div id="certificateViewer" class="certificate-viewer" hidden aria-modal="true" role="dialog" aria-labelledby="certificateTitle">
+  <div class="certificate-panel">
+    <button class="certificate-close" id="closeCertificate" type="button" aria-label="Close certificate">&times;</button>
+    <p class="eyebrow eyebrow--dark">Educational Tour 2026</p>
+    <h2 id="certificateTitle">Certificate of Completion</h2>
+    <img src="images/certificate.webp" alt="Certificate of Completion awarded to Xyla Joy Ampong for completing the Cebu Educational Tour on November 25–27, 2026">
+  </div>
+</div>
 
 <!-- LIGHTBOX (click any photo to open) -->
 <div id="lightbox" class="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
